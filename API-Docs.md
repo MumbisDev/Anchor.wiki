@@ -279,27 +279,25 @@ RES: json {
 
 ### 4. Users
 
-#### POST api/users/signup
+#### POST api/auth/signup
 Register a new user.
 ```javascript
 REQ: json {
   "username": "mindful_user",
   "email": "user@example.com",
   "password": "securePassword123",
-  "profile_picture_url": "https://example.com/profile.jpg"
 }
 
 RES: json {
   "id": 1,
   "username": "mindful_user",
   "email": "user@example.com",
-  "profile_picture_url": "https://example.com/profile.jpg",
   "created_at": "2025-01-12T10:00:00Z",
   "updated_at": "2025-01-12T10:00:00Z"
 }
 ```
 
-#### POST api/users/login
+#### POST api/auth/login
 Login user.
 ```javascript
 REQ: json {
@@ -315,11 +313,11 @@ RES: json {
 }
 ```
 
-#### POST api/users/logout
+#### GET api/auth/logout
 Logout user.
 ```javascript
 RES: json {
-  "message": "Successfully logged out"
+  "message": "User logged out"
 }
 ```
 
