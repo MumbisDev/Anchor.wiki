@@ -73,7 +73,6 @@ RES: json {
 Create a new habit.
 ```javascript
 REQ: json {
-  "user_id": 1,
   "name": "Daily Meditation",
   "description": "15 minutes mindfulness practice",
   "target_frequency": 7,
