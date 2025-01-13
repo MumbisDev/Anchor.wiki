@@ -292,6 +292,7 @@ RES: json {
   "id": 1,
   "username": "mindful_user",
   "email": "user@example.com",
+  "profile_picture_url": null,
   "created_at": "2025-01-12T10:00:00Z",
   "updated_at": "2025-01-12T10:00:00Z"
 }
