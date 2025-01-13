@@ -284,7 +284,7 @@ Register a new user.
 REQ: json {
   "username": "mindful_user",
   "email": "user@example.com",
-  "password": "securePassword123",
+  "password": "securePassword123"
 }
 
 RES: json {
