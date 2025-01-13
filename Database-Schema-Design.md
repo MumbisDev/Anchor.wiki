@@ -2,4 +2,4 @@
 
 [db-schema]: ./images/Anchor.png
 
-![](vscode-remote://wsl%2Bubuntu/mnt/c/Users/boutt/Documents/Projects/Anchor/images/Anchor.png)
+![Anchor](https://github.com/user-attachments/assets/33dff9e6-45c5-4ec8-8d20-c5b137978954)
