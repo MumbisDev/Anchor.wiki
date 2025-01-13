@@ -28,3 +28,342 @@
 - **Read**: View user profile, including overall achievements and personalized stats.
 - **Update**: Modify profile details or reset preferences.
 - **Delete**: Delete the account and associated data.
+
+## Endpoints
+
+### 1. Habits
+
+#### GET /habits/user/:user_id 
+View all habits for a user.
+```javascript
+RES: json [
+  {
+    "id": 1,
+    "user_id": 1,
+    "name": "Daily Meditation",
+    "description": "15 minutes mindfulness practice",
+    "target_frequency": 7,
+    "streak": 5,
+    "level": 3,
+    "icon_url": "https://example.com/meditation-icon.jpg",
+    "created_at": "2025-01-01T10:00:00Z",
+    "updated_at": "2025-01-12T10:00:00Z"
+  }
+]
+```
+
+#### GET /habits/:id
+View details of a specific habit.
+```javascript
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "name": "Daily Meditation",
+  "description": "15 minutes mindfulness practice",
+  "target_frequency": 7,
+  "streak": 5,
+  "level": 3,
+  "icon_url": "https://example.com/meditation-icon.jpg",
+  "created_at": "2025-01-01T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### POST /habits
+Create a new habit.
+```javascript
+REQ: json {
+  "user_id": 1,
+  "name": "Daily Meditation",
+  "description": "15 minutes mindfulness practice",
+  "target_frequency": 7,
+  "icon_url": "https://example.com/meditation-icon.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "name": "Daily Meditation",
+  "description": "15 minutes mindfulness practice",
+  "target_frequency": 7,
+  "streak": 0,
+  "level": 1,
+  "icon_url": "https://example.com/meditation-icon.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### PUT /habits/:id
+Update a habit.
+```javascript
+REQ: json {
+  "name": "Morning Meditation",
+  "description": "20 minutes mindfulness practice",
+  "target_frequency": 5,
+  "icon_url": "https://example.com/new-meditation-icon.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "name": "Morning Meditation",
+  "description": "20 minutes mindfulness practice",
+  "target_frequency": 5,
+  "streak": 5,
+  "level": 3,
+  "icon_url": "https://example.com/new-meditation-icon.jpg",
+  "created_at": "2025-01-01T10:00:00Z",
+  "updated_at": "2025-01-12T11:00:00Z"
+}
+```
+
+#### DELETE /habits/:id
+Delete a habit.
+```javascript
+RES: json {
+  "message": "Successfully deleted habit"
+}
+```
+
+### 2. Daily Entries
+
+#### GET /entries/user/:user_id
+View all daily entries for a user.
+```javascript
+RES: json [
+  {
+    "id": 1,
+    "user_id": 1,
+    "habit_id": 1,
+    "improvement_note": "Maintained focus for the full session",
+    "compound_meter_increment": 1.0,
+    "image_url": "https://example.com/entry-image.jpg",
+    "created_at": "2025-01-12T10:00:00Z",
+    "updated_at": "2025-01-12T10:00:00Z"
+  }
+]
+```
+
+#### GET /entries/:id
+Get a specific daily entry.
+```javascript
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "habit_id": 1,
+  "improvement_note": "Maintained focus for the full session",
+  "compound_meter_increment": 1.0,
+  "image_url": "https://example.com/entry-image.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### POST /entries
+Create a daily entry.
+```javascript
+REQ: json {
+  "user_id": 1,
+  "habit_id": 1,
+  "improvement_note": "Maintained focus for the full session",
+  "compound_meter_increment": 1.0,
+  "image_url": "https://example.com/entry-image.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "habit_id": 1,
+  "improvement_note": "Maintained focus for the full session",
+  "compound_meter_increment": 1.0,
+  "image_url": "https://example.com/entry-image.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### PUT /entries/:id
+Update a daily entry.
+```javascript
+REQ: json {
+  "improvement_note": "Maintained focus for 25 minutes",
+  "compound_meter_increment": 1.2,
+  "image_url": "https://example.com/updated-entry-image.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "habit_id": 1,
+  "improvement_note": "Maintained focus for 25 minutes",
+  "compound_meter_increment": 1.2,
+  "image_url": "https://example.com/updated-entry-image.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T11:00:00Z"
+}
+```
+
+#### DELETE /entries/:id
+Delete a daily entry.
+```javascript
+RES: json {
+  "message": "Successfully deleted entry"
+}
+```
+
+### 3. Stats
+
+#### GET /stats/user/:user_id
+View user statistics.
+```javascript
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "total_habits_completed": 150,
+  "compound_meter": 75.5,
+  "xp": 1500,
+  "level": 5,
+  "created_at": "2025-01-01T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### POST /stats
+Create initial stats for a new user.
+```javascript
+REQ: json {
+  "user_id": 1
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "total_habits_completed": 0,
+  "compound_meter": 0.0,
+  "xp": 0,
+  "level": 1,
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### PUT /stats/:id
+Update user statistics.
+```javascript
+REQ: json {
+  "total_habits_completed": 151,
+  "compound_meter": 76.5,
+  "xp": 1600
+}
+
+RES: json {
+  "id": 1,
+  "user_id": 1,
+  "total_habits_completed": 151,
+  "compound_meter": 76.5,
+  "xp": 1600,
+  "level": 5,
+  "created_at": "2025-01-01T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### DELETE /stats/:id
+Reset user statistics.
+```javascript
+RES: json {
+  "message": "Successfully reset stats"
+}
+```
+
+### 4. Users
+
+#### POST /users/signup
+Register a new user.
+```javascript
+REQ: json {
+  "username": "mindful_user",
+  "email": "user@example.com",
+  "password": "securePassword123",
+  "profile_picture_url": "https://example.com/profile.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "username": "mindful_user",
+  "email": "user@example.com",
+  "profile_picture_url": "https://example.com/profile.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z"
+}
+```
+
+#### POST /users/login
+Login user.
+```javascript
+REQ: json {
+  "email": "user@example.com",
+  "password": "securePassword123"
+}
+
+RES: json {
+  "id": 1,
+  "username": "mindful_master",
+  "email": "user@example.com",
+  "token": "eyJhbGc..."
+}
+```
+
+#### POST /users/logout
+Logout user.
+```javascript
+RES: json {
+  "message": "Successfully logged out"
+}
+```
+
+#### GET /users/:id
+Get user profile.
+```javascript
+RES: json {
+  "id": 1,
+  "username": "mindful_user",
+  "email": "user@example.com",
+  "profile_picture_url": "https://example.com/profile.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T10:00:00Z",
+  "stats": {
+    "total_habits_completed": 151,
+    "compound_meter": 76.5,
+    "level": 5
+  }
+}
+```
+
+#### PUT /users/:id
+Update user profile.
+```javascript
+REQ: json {
+  "username": "mindful_master",
+  "email": "new.email@example.com",
+  "profile_picture_url": "https://example.com/new-profile.jpg"
+}
+
+RES: json {
+  "id": 1,
+  "username": "mindful_master",
+  "email": "new.email@example.com",
+  "profile_picture_url": "https://example.com/new-profile.jpg",
+  "created_at": "2025-01-12T10:00:00Z",
+  "updated_at": "2025-01-12T11:00:00Z"
+}
+```
+
+#### DELETE /users/:id
+Delete user account.
+```javascript
+RES: json {
+  "message": "Successfully deleted user account and all associated data"
+}
+```
