@@ -331,11 +331,16 @@ RES: json {
   "profile_picture_url": "https://example.com/profile.jpg",
   "created_at": "2025-01-12T10:00:00Z",
   "updated_at": "2025-01-12T10:00:00Z",
-  "stats": {
-    "total_habits_completed": 151,
-    "compound_meter": 76.5,
-    "level": 5
-  }
+   "stats": {
+        "compound_meter": 5.5,
+        "created_at": "2025-01-13T04:45:37.469109",
+        "id": 1,
+        "level": 2,
+        "total_habits_completed": 15,
+        "updated_at": "2025-01-13T04:45:37.469114",
+        "user_id": 1,
+        "xp": 150
+    }
 }
 ```
 
