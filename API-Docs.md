@@ -33,7 +33,7 @@
 
 ### 1. Habits
 
-#### GET /habits/user/:user_id 
+#### GET api/habits/user/:user_id 
 View all habits for a user.
 ```javascript
 RES: json [
@@ -52,7 +52,7 @@ RES: json [
 ]
 ```
 
-#### GET /habits/:id
+#### GET api/habits/:id
 View details of a specific habit.
 ```javascript
 RES: json {
@@ -69,7 +69,7 @@ RES: json {
 }
 ```
 
-#### POST /habits
+#### POST api/habits
 Create a new habit.
 ```javascript
 REQ: json {
@@ -94,7 +94,7 @@ RES: json {
 }
 ```
 
-#### PUT /habits/:id
+#### PUT api/habits/:id
 Update a habit.
 ```javascript
 REQ: json {
@@ -118,7 +118,7 @@ RES: json {
 }
 ```
 
-#### DELETE /habits/:id
+#### DELETE api/habits/:id
 Delete a habit.
 ```javascript
 RES: json {
@@ -128,7 +128,7 @@ RES: json {
 
 ### 2. Daily Entries
 
-#### GET /entries/user/:user_id
+#### GET api/entries/user/:user_id
 View all daily entries for a user.
 ```javascript
 RES: json [
@@ -145,7 +145,7 @@ RES: json [
 ]
 ```
 
-#### GET /entries/:id
+#### GET api/entries/:id
 Get a specific daily entry.
 ```javascript
 RES: json {
@@ -160,7 +160,7 @@ RES: json {
 }
 ```
 
-#### POST /entries
+#### POST api/entries
 Create a daily entry.
 ```javascript
 REQ: json {
@@ -183,7 +183,7 @@ RES: json {
 }
 ```
 
-#### PUT /entries/:id
+#### PUT api/entries/:id
 Update a daily entry.
 ```javascript
 REQ: json {
@@ -204,7 +204,7 @@ RES: json {
 }
 ```
 
-#### DELETE /entries/:id
+#### DELETE api/entries/:id
 Delete a daily entry.
 ```javascript
 RES: json {
@@ -214,7 +214,7 @@ RES: json {
 
 ### 3. Stats
 
-#### GET /stats/user/:user_id
+#### GET api/stats/user/:user_id
 View user statistics.
 ```javascript
 RES: json {
@@ -229,7 +229,7 @@ RES: json {
 }
 ```
 
-#### POST /stats
+#### POST api/stats
 Create initial stats for a new user.
 ```javascript
 REQ: json {
@@ -248,7 +248,7 @@ RES: json {
 }
 ```
 
-#### PUT /stats/:id
+#### PUT api/stats/:id
 Update user statistics.
 ```javascript
 REQ: json {
@@ -269,7 +269,7 @@ RES: json {
 }
 ```
 
-#### DELETE /stats/:id
+#### DELETE api/stats/:id
 Reset user statistics.
 ```javascript
 RES: json {
@@ -279,7 +279,7 @@ RES: json {
 
 ### 4. Users
 
-#### POST /users/signup
+#### POST api/users/signup
 Register a new user.
 ```javascript
 REQ: json {
@@ -299,7 +299,7 @@ RES: json {
 }
 ```
 
-#### POST /users/login
+#### POST api/users/login
 Login user.
 ```javascript
 REQ: json {
@@ -315,7 +315,7 @@ RES: json {
 }
 ```
 
-#### POST /users/logout
+#### POST api/users/logout
 Logout user.
 ```javascript
 RES: json {
@@ -323,7 +323,7 @@ RES: json {
 }
 ```
 
-#### GET /users/:id
+#### GET api/users/:id
 Get user profile.
 ```javascript
 RES: json {
@@ -341,7 +341,7 @@ RES: json {
 }
 ```
 
-#### PUT /users/:id
+#### PUT api/users/:id
 Update user profile.
 ```javascript
 REQ: json {
@@ -360,7 +360,7 @@ RES: json {
 }
 ```
 
-#### DELETE /users/:id
+#### DELETE api/users/:id
 Delete user account.
 ```javascript
 RES: json {
