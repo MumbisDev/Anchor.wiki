@@ -16,6 +16,9 @@
 ### Select Habit
 ![selectedhabit](https://github.com/user-attachments/assets/8040b2ee-b924-407e-95e9-1e8f79dd3af9)
 
+### Pop Out Habit Menu 
+![habitpopout](https://github.com/user-attachments/assets/597769a7-e4b5-4957-96db-17697e96cd2f)
+
 ### Create Habit Modal
 ![createhabitt](https://github.com/user-attachments/assets/0fad0e91-f8b6-4b7e-8ade-fc8dea84178e)
 
