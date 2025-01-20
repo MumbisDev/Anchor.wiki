@@ -27,7 +27,6 @@
 - **Create**: Register a user account with basic details.
 - **Read**: View user profile, including overall achievements and personalized stats.
 - **Update**: Modify profile details or reset preferences.
-- **Delete**: Delete the account and associated data.
 
 ## Endpoints
 
