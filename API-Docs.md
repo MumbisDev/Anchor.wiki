@@ -15,18 +15,18 @@
 - **Update**: Edit past entries for corrections or additional details.
 - **Delete**: Remove an entry if needed.
 
-### 3. **Statistics and Progress Tracking**
+### 3. **User Profile**
+
+- **Create**: Register a user account with basic details.
+- **Read**: View user profile, including overall achievements and personalized stats.
+- **Update**: Modify profile details or reset preferences.
+
+### 4. **Statistics and Progress Tracking** **(COMING SOON)**
 
 - **Create**: Automatically update stats (e.g., level-ups, compound meter progress) based on user actions.
 - **Read**: Display stats like habit streaks, levels, and compound meter progress.
 - **Update**: Adjust stats when habits are marked as completed or entries are modified.
 - **Delete**: Reset stats or remove specific progress entries if necessary.
-
-### 4. **User Profile**
-
-- **Create**: Register a user account with basic details.
-- **Read**: View user profile, including overall achievements and personalized stats.
-- **Update**: Modify profile details or reset preferences.
 
 ## Endpoints
 
